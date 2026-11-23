@@ -11,6 +11,12 @@
 		},
 		{
 			"path": "2025"
+		},
+		{
+			"path": "2026"
 		}
-	]
+	],
+	"settings": {
+		"python.analysis.diagnosticsSource": "Pylance + Pyrefly"
+	}
 }
