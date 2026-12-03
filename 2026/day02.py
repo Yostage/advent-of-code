@@ -1,22 +1,33 @@
 import functools
+import itertools
 import re
 from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
 
 
+
 def parse_lines(lines: list[str]) -> Any:
-    return None
+    return [c for c in lines[0]]
 
 
 def part_one(lines) -> int:
-    parse_lines(lines)
-    total = 0
-    return total
+    lines = parse_lines(lines)
+    trackloop ="roygbv"
+    track_iterator = itertools.cycle([c for c in trackloop])
+    distance = 0
+    pos = next(track_iterator)
+    for dest in lines:
+        while True:
+            distance += 1
+            pos = next(track_iterator)
+            if pos == dest:
+                break
+    return distance
 
 
 def part_two(lines) -> int:
-    parse_lines(lines)
+    lines = parse_lines(lines)
     total = 0
     return total
 
