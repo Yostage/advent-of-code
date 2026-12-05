@@ -14,8 +14,8 @@ class TestDay02(unittest.TestCase):
         self.assertEqual(result, 16)
 
     def test_part_two(self):
-        result = part_two(self.example.splitlines())
-        # self.assertEqual(result, xx)
+        result = part_two('rybryb'.splitlines())
+        self.assertEqual(result, 32)
 
 
 if __name__ == "__main__":
