@@ -1,6 +1,6 @@
-from collections import Counter
 import functools
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
@@ -12,7 +12,7 @@ def parse_lines(lines: list[str]) -> Any:
 
 def part_one(lines) -> int:
     lines = parse_lines(lines)
-    
+
     counts = Counter(lines)
     top_3_ranks = sorted(counts.values(), reverse=True)[:3]
     print(f"Top 3 ranks: {top_3_ranks}")
@@ -40,4 +40,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
