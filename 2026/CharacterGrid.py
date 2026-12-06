@@ -1,9 +1,8 @@
 from functools import lru_cache
-from typing import Dict, List
 
 from util import Point2D
 
-CharacterGrid2D = Dict[Point2D, str]
+CharacterGrid2D = dict[Point2D, str]
 
 
 class Directions:
@@ -40,7 +39,7 @@ class CharacterGrid:
         self.map = map
 
     @staticmethod
-    def from_lines(lines: List[str]) -> "CharacterGrid":
+    def from_lines(lines: list[str]) -> "CharacterGrid":
         return CharacterGrid(
             map={(x, y): c for y, line in enumerate(lines) for x, c in enumerate(line)}
         )
@@ -57,19 +56,19 @@ class CharacterGrid:
 
     @lru_cache
     def min_x(self) -> int:
-        return min(pt[0] for pt in self.map.keys())
+        return min(pt[0] for pt in self.map)
 
     @lru_cache
     def min_y(self) -> int:
-        return min(pt[1] for pt in self.map.keys())
+        return min(pt[1] for pt in self.map)
 
     @lru_cache
     def max_x(self) -> int:
-        return max(pt[0] for pt in self.map.keys())
+        return max(pt[0] for pt in self.map)
 
     @lru_cache
     def max_y(self) -> int:
-        return max(pt[1] for pt in self.map.keys())
+        return max(pt[1] for pt in self.map)
 
     def width(self) -> int:
         return 1 + self.max_x() - self.min_x()
