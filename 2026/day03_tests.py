@@ -42,8 +42,42 @@ class TestDay03(unittest.TestCase):
                 self.assertEqual(part_one(grid.splitlines()), expected)
 
     def test_part_two(self):
-        result = part_two(self.example.splitlines())
-        # self.assertEqual(result, xx)
+        tests = [
+            (self.example, 1),
+            (
+                dedent("""\
+                    .#...
+                    ....#
+                    .....
+                    #....
+                    ...#."""),
+                1,
+            ),
+            (
+                dedent("""\
+                    #.###
+                    .##.#
+                    ##.##
+                    .#.#.
+                    .##.#"""),
+                5,
+            ),
+            (
+                dedent("""\
+                    #######
+                    #######
+                    #######
+                    #######
+                    #######
+                    #######
+                    #######
+                    """),
+                196,
+            ),
+        ]
+        for grid, expected in tests:
+            with self.subTest(grid=grid):
+                self.assertEqual(part_two(grid.splitlines()), expected)
 
 
 if __name__ == "__main__":
