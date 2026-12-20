@@ -1,5 +1,6 @@
 import functools
 import re
+from collections import deque
 from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
@@ -12,6 +13,8 @@ def parse_lines(lines: list[str]) -> Any:
 def part_one(lines) -> int:
     parse_lines(lines)
     total = 0
+    d = deque()
+    d.extendleft(lines[0])
     return total
 
 
@@ -30,4 +33,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
