@@ -7,7 +7,7 @@ class TestDay05(unittest.TestCase):
     example = """[9] [*9] [/2] [1->9] [oct] [bksp]"""
 
     def test_parse_lines(self):
-        parse_lines(self.example.splitlines())
+        print(parse_lines(self.example.splitlines()))
 
     def test_part_one(self):
         result = part_one(self.example.splitlines())
