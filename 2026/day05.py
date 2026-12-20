@@ -1,6 +1,7 @@
 import functools
 import itertools
 import re
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
@@ -14,6 +15,11 @@ def parse_lines(lines: list[str]) -> Any:
 
 
 def apply_operation(op: str, value: str) -> str:
+    def clamp(new_result: str, original_value: str) -> str:
+        if len(new_result) >= 5:
+            return original_value
+        return new_result
+
     # [A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.) So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.
     # [*A]: When pressed, multiplies the displayed value by A. If the screen currently shows 0, pushing [*11] once would leave the value as 0; if the screen currently shows 123, pushing [*11] would change the value to 1353.
     # [/A]: When pressed, divides the displayed value by A, rounded down. If the screen currently shows 118, pushing [/7] would change the value to 16; pushing [/7] again would change the value to 2.
@@ -22,27 +28,26 @@ def apply_operation(op: str, value: str) -> str:
     # [bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0.
 
     if op.startswith("*"):
-        return str(int(value) * int(op[1:]))
+        result = str(int(value) * int(op[1:]))
+        # return clamp(result, value)
     elif op.startswith("/"):
-        return str(int(value) // int(op[1:]))
-    # elif op.startswith("+"):
-    #     return value + int(op[1:])
-    # elif op.startswith("-"):
-    #     return value - int(op[1:])
+        result = str(int(value) // int(op[1:]))
     elif "->" in op:
         l, r = op.split("->")
-        return value.replace(l, r)
+        result = value.replace(l, r)
     elif op == "oct":
-        return oct(int(value))[2:]
+        result = oct(int(value))[2:]
     elif op == "bksp":
-        return str(int(value) // 10)
+        result = str(int(value) // 10)
     elif op.isdigit():
         if value == "0":
-            return op
+            result = op
         else:
-            return value + op
+            result = value + op
     else:
         raise ValueError(f"Unknown operation: {op}")
+
+    return clamp(result, value)
 
 
 def part_one(lines) -> int:
@@ -71,9 +76,23 @@ def part_one(lines) -> int:
 
 
 def part_two(lines) -> int:
-    parse_lines(lines)
-    total = 0
-    return total
+    lines = parse_lines(lines)
+
+    ops = lines[0]
+    results = defaultdict(dict)
+    visited = set()
+
+    tovisit = deque()
+    tovisit.append("0")
+    while len(tovisit) > 0:
+        visiting = tovisit.popleft()
+        visited.add(visiting)
+        for op in ops:
+            result = apply_operation(op, visiting)
+            results[visiting][op] = result
+            if result not in visited and result not in tovisit:
+                tovisit.append(result)
+    return sum(int(result) for result in results)
 
 
 def main() -> None:
