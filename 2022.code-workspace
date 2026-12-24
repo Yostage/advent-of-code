@@ -17,6 +17,8 @@
 		}
 	],
 	"settings": {
+		"python.languageServer": "Default",
+		"python.analysis.autoImportCompletions": true,
 		"python.analysis.diagnosticsSource": "Pylance + Pyrefly"
 	}
 }
