@@ -22,6 +22,10 @@ def tuple2_scalar_mul(a: Point2D, b: int) -> Point2D:
     return tuple([b * x for x in a])  # type: ignore
 
 
+def tuple2_scalar_div(a: Point2D, b: int) -> Point2D:
+    return tuple([x / b for x in a])  # type: ignore
+
+
 def tuple2_mul(a: Point2D, b: Point2D) -> Point2D:
     return (a[0] * b[0], a[1] * b[1])
 
