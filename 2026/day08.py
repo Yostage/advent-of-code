@@ -9,15 +9,15 @@ def parse_lines(lines: list[str]) -> Any:
     return None
 
 
-def part_one(lines) -> int:
+def part_one(lines) -> str:
     parse_lines(lines)
-    total = 0
+    total = ""
     return total
 
 
-def part_two(lines) -> int:
+def part_two(lines) -> str:
     parse_lines(lines)
-    total = 0
+    total = ""
     return total
 
 
@@ -30,4 +30,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
