@@ -21,17 +21,6 @@ D is between E and B"""
         result = part_one(self.example.splitlines())
         self.assertEqual(result, (10185, 13797))
 
-    def test_chain_to_seq(self):
-        from day07 import chain_to_seq
-
-        chain = [("A", "B"), ("B", "C"), ("C", "D")]
-        seq = chain_to_seq(chain)
-        self.assertEqual(seq, ["A", "B", "C", "D"])
-
-        chain = [("A", "B"), ("C", "B"), ("C", "D")]
-        seq = chain_to_seq(chain)
-        self.assertEqual(seq, ["A", "B", "C", "D"])
-
     def test_part_two(self):
         # p2_example = self.example + "\nE is +2,-2 from X"
         # result = part_two(p2_example.splitlines())

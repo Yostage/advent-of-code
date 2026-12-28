@@ -129,7 +129,8 @@ def part_two(lines) -> tuple[int, int]:
 
     results_by_name = {name: rounded[idx] for name, idx in var_to_idx.items()}
     print("X =", results_by_name["X"])
-    return tuple(results_by_name["X"])
+    # return tuple(rounded[idx].tolist())
+    return tuple(results_by_name["X"].tolist())
 
 
 def main() -> None:
