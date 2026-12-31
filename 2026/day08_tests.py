@@ -18,9 +18,8 @@ Password length: 8"""
         parse_lines(self.example.splitlines())
 
     def test_part_one(self):
-        return
-        # result = part_one(self.example.splitlines())
-        # self.assertEqual(result, "dceacbed")
+        result = part_one(self.example.splitlines())
+        self.assertEqual(result, "dceacbed")
 
     def test_step_and_offset_to_source_index(self):
         for i in range(5):
@@ -48,7 +47,6 @@ Password length: 8"""
         self.assertEqual(index_to_step_and_offset(11, 8), (2, 0))
 
     def test_part_two(self):
-        # return
         result = part_two(self.example.splitlines())
         self.assertEqual(result, "edebcaac")
 
